@@ -1,0 +1,49 @@
+Lopez_Carlos_Agustin_Practica2/
+│
+├── .ddev/                     ← SOLO entorno desarrollo
+│   └── config.yaml
+│
+├── config/                    ← CONFIGURACIÓN GLOBAL
+│   └── db.php                 ← conexión a la BD
+│
+├── sql/                       ← BASE DE DATOS
+│   └── inmobiliaria.sql
+│
+├── public/                    ← DOCROOT (web)
+│   ├── index.php              ← ver pisos sin login
+│   ├── login.php
+│   ├── registro.php
+│   ├── logout.php
+│   ├── ver_piso.php
+│
+├── admin/                     ← BACKEND (ADMIN)
+│   ├── index.php
+│   ├── usuarios/
+│   │   ├── listar.php
+│   │   ├── crear.php
+│   │   ├── editar.php
+│   │   └── eliminar.php
+│   └── pisos/
+│       ├── listar.php
+│       ├── crear.php
+│       ├── editar.php
+│       └── eliminar.php
+│
+├── vendedor/                  ← FRONTEND VENDEDOR
+│   └── crear_piso.php
+│
+├── comprador/                 ← FRONTEND COMPRADOR
+│   ├── buscar.php
+│   └── comprar.php
+│
+├── includes/                  ← REUTILIZABLE
+│   ├── header.php
+│   ├── footer.php
+│   └── auth.php               ← control sesiones / roles
+│
+├── assets/
+│   ├── css/
+│   │   └── estilo.css
+│   └── img/
+│
+└── README.txt
