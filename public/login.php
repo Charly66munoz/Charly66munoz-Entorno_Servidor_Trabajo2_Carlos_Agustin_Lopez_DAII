@@ -28,6 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION['usuario_id'] = $usuario['usuario_id'];
             $_SESSION['nombre'] = $usuario['nombres'];
             $_SESSION['tipo_usuario'] = $usuario['tipo_usuario'];
+            
 
             header("Location: index.php");
             exit;

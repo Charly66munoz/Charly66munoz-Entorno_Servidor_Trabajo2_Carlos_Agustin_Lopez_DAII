@@ -63,8 +63,12 @@ $resultado = $conexion->query($sql);
                         </div>
                         <div class="card-footer bg-transparent border-0 text-end">
                             <a href="editarPiso.php?id=<?= $piso['codigo_piso'] ?>" class="btn btn-warning btn-sm">Editar</a>
-                            <a href="eliminarPiso.php?id=<?= $piso['codigo_piso'] ?>" class="btn btn-danger btn-sm"
+                            <?php if (!$piso['estado']== 0) :?>
+                                <a href="eliminarPiso.php?id=<?= $piso['codigo_piso'] ?>" class="btn btn-danger btn-sm"
                                onclick="return confirm('¿Eliminar piso?')">Eliminar</a>
+                               
+                            <?php endif ?>
+                           
                         </div>
                     </div>
                 </div>

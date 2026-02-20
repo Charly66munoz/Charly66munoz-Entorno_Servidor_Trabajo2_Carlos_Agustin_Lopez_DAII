@@ -37,11 +37,22 @@ $resultado = $conexion->query($sql);
             <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] === 'admin'): ?>
                 <a href="./admin/indexAdmin.php" class="btn btn-success btn-sm">Admin panel</a>
             <?php endif; ?>
+            <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] === 'vendedor'): ?>
+                <a href="./users/vendedores/crearPiso.php" class="btn btn-outline-success btn-sm">
+                    Crear piso
+                </a>
+            <?php endif; ?>
         </div>
     </div>
 
     
     <div class="row">
+        <?php if (!empty($_SESSION['mensaje'])): ?>
+            <div class="alert alert-success text-center">
+                <?= $_SESSION['mensaje'] ?>
+            </div>
+            <?php unset($_SESSION['mensaje']); ?>
+        <?php endif; ?>
 
         <?php if ($resultado && $resultado->num_rows > 0): ?>
 
@@ -65,7 +76,7 @@ $resultado = $conexion->query($sql);
 
                             
                             <?php if (isset($_SESSION['tipo_usuario']) && $_SESSION['tipo_usuario'] === 'comprador'): ?>
-                                <a href="#" class="btn btn-success btn-sm">Comprar</a>
+                                <a href="./users/compradores/compraPiso.php?id=<?= $piso['codigo_piso'] ?>" class="btn btn-success btn-sm">Comprar</a>
                             <?php endif; ?>
 
                         </div>

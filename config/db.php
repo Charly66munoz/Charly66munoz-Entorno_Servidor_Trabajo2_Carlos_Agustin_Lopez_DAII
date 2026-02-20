@@ -6,7 +6,7 @@ class DataBaseConexion{
 
     public function __construct()
     {
-        $this->conexion = new mysqli("db","db","db","db");
+        $this->conexion = new mysqli("localhost","root","","inmobiliaria");
 
     }
 

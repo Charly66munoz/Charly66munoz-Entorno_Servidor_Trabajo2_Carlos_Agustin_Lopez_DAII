@@ -16,8 +16,8 @@ CREATE TABLE IF NOT EXISTS pisos (
   cp INT NOT NULL,
   metros INT NOT NULL,
   precio FLOAT NOT NULL,
-  estado BOOLEAN NOT NULL
-  imagen VARCHAR(100) NOT NULL,
+  estado BOOLEAN NOT NULL,
+  imagen VARCHAR(250) NOT NULL,
   usuario_id INT,
   FOREIGN KEY (usuario_id) REFERENCES usuario(usuario_id)
 );

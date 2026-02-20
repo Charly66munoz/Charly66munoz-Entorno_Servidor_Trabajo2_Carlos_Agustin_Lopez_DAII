@@ -23,16 +23,15 @@ $piso = $stmt->get_result()->fetch_assoc();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sql = "
     UPDATE pisos
-    SET calle = ?, numero = ?, precio = ?, estado = ?
+    SET calle = ?, numero = ?, precio = ? 
     WHERE codigo_piso = ?
     ";
     $stmt = $conexion->prepare($sql);
     $stmt->bind_param(
-        "sidii",
+        "sidi",
         $_POST['calle'],
         $_POST['numero'],
         $_POST['precio'],
-        $_POST['estado'],
         $id
     );
     $stmt->execute();
@@ -57,10 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input class="form-control mb-2" name="calle" value="<?= $piso['calle'] ?>" required>
                 <input class="form-control mb-2" name="numero" type="number" value="<?= $piso['numero'] ?>" required>
                 <input class="form-control mb-2" name="precio" type="number" value="<?= $piso['precio'] ?>" required>
-                <select name="estado" class="form-select mb-3">
-                    <option value="1" <?= $piso['estado'] ? 'selected' : '' ?>>Activo</option>
-                    <option value="0" <?= !$piso['estado'] ? 'selected' : '' ?>>Inactivo</option>
-                </select>
+                
                 <button class="btn btn-success">Guardar cambios</button>
                 <a href="listarPisos.php" class="btn btn-secondary">Cancelar</a>
             </form>
